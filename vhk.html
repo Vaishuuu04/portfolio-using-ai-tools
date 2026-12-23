@@ -1,0 +1,689 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaishali Karale | Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --black: #09080e;
+    --card: #191522;
+    --lavender: #c5a8ff;
+    --light: #e6d9ff;
+    --white: #ffffff;
+    --grey: #aaa3b7;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+.container {
+    width: 88%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* NAVBAR */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #100e17;
+    border-bottom: 1px solid #30263e;
+}
+
+nav {
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+}
+
+.logo span {
+    color: var(--lavender);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: var(--lavender);
+}
+
+.menu {
+    display: none;
+    background: none;
+    color: var(--lavender);
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content small {
+    color: var(--lavender);
+    letter-spacing: 5px;
+}
+
+.hero h1 {
+    font-size: clamp(48px, 7vw, 85px);
+    line-height: 1.1;
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--lavender);
+}
+
+.hero h2 {
+    color: var(--light);
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--grey);
+    max-width: 500px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 23px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.primary {
+    background: var(--lavender);
+    color: #171020;
+}
+
+.secondary {
+    border: 1px solid var(--lavender);
+    color: var(--lavender);
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+}
+
+.photo {
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#c5a8ff,#503574);
+    border: 5px solid var(--lavender);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 80px;
+    font-weight: bold;
+    color: white;
+    box-shadow: 0 0 45px #c5a8ff44;
+}
+
+/* SECTIONS */
+
+section {
+    padding: 85px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title small {
+    color: var(--lavender);
+    letter-spacing: 4px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-top: 8px;
+}
+
+.section-title span {
+    color: var(--lavender);
+}
+
+/* ABOUT */
+
+.about-box {
+    background: var(--card);
+    border: 1px solid #382b4a;
+    border-radius: 15px;
+    padding: 35px;
+    text-align: center;
+}
+
+.about-box h3 {
+    color: var(--lavender);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.about-box p {
+    color: var(--grey);
+    margin-bottom: 12px;
+}
+
+/* EDUCATION */
+
+.education-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #382b4a;
+}
+
+.education-card h3 {
+    color: var(--lavender);
+    font-size: 25px;
+}
+
+.education-card p {
+    color: var(--grey);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid #382b4a;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--lavender);
+}
+
+.skill-card h3 {
+    color: var(--lavender);
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.skill-card p {
+    color: var(--grey);
+}
+
+.skill-icon {
+    font-size: 40px;
+}
+
+/* PROJECTS */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid #382b4a;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.project-card h3 {
+    color: var(--lavender);
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--grey);
+}
+
+.tags {
+    margin-top: 20px;
+}
+
+.tags span {
+    display: inline-block;
+    background: #382b4a;
+    color: var(--light);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin: 4px;
+}
+
+/* CONTACT */
+
+.contact-box {
+    background: var(--card);
+    border: 1px solid #382b4a;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--grey);
+    margin: 15px 0 25px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid #30263e;
+    color: var(--grey);
+}
+
+footer span {
+    color: var(--lavender);
+}
+
+/* MOBILE */
+
+@media(max-width:768px) {
+
+    .menu {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #100e17;
+        flex-direction: column;
+        padding: 25px;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 70px 0;
+    }
+
+    .hero p {
+        margin: auto;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .photo {
+        width: 220px;
+        height: 220px;
+        font-size: 65px;
+    }
+
+    .skills-grid,
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header>
+<nav class="container">
+
+    <a href="#home" class="logo">V<span>K.</span></a>
+
+    <button class="menu" id="menu" aria-label="Open menu"
+    aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<!-- HOME -->
+
+<main>
+
+<section class="hero container" id="home">
+
+    <div class="hero-content">
+
+        <small>HELLO, I'M</small>
+
+        <h1>VAISHALI<br><span>KARALE.</span></h1>
+
+        <h2>BSc Computer Science Student</h2>
+
+        <p>
+            I am a passionate student interested in technology,
+            creativity and web development. I love learning
+            new skills and creating beautiful websites.
+        </p>
+
+        <div class="buttons">
+            <a href="#projects" class="btn primary">My Projects ↗</a>
+            <a href="#contact" class="btn secondary">Contact Me</a>
+        </div>
+
+    </div>
+
+    <div class="photo">VK</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+<div class="container">
+
+    <div class="section-title">
+        <small>01 / INTRODUCTION</small>
+        <h2>About <span>Me</span></h2>
+    </div>
+
+    <div class="about-box">
+
+        <h3>Hey! I'm Vaishali Karale 💜</h3>
+
+        <p>
+            I am a BSc Computer Science student with an interest
+            in programming and web development.
+        </p>
+
+        <p>
+            I enjoy learning HTML, CSS and JavaScript and
+            creating responsive and attractive websites.
+        </p>
+
+        <p>
+            My goal is to become a skilled developer and
+            build creative digital experiences.
+        </p>
+
+    </div>
+
+</div>
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+<div class="container">
+
+    <div class="section-title">
+        <small>02 / MY JOURNEY</small>
+        <h2>My <span>Education</span></h2>
+    </div>
+
+    <div class="education-card">
+        <h3>🎓 Bachelor of Science</h3>
+        <h4>Computer Science (BSc CS)</h4>
+        <p>
+            Currently pursuing my studies in Computer Science
+            and developing my knowledge of technology,
+            programming and software development.
+        </p>
+        <p>Student</p>
+    </div>
+
+</div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+<div class="container">
+
+    <div class="section-title">
+        <small>03 / WHAT I KNOW</small>
+        <h2>My <span>Skills</span></h2>
+    </div>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Creating structured web pages and website content.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Designing attractive layouts and responsive websites.</p>
+        </div>
+
+        <div class="skill-card">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Learning interactive and dynamic website development.</p>
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+<div class="container">
+
+    <div class="section-title">
+        <small>04 / MY WORK</small>
+        <h2>My <span>Projects</span></h2>
+    </div>
+
+    <div class="projects-grid">
+
+        <div class="project-card">
+
+            <h3>Personal Portfolio Website</h3>
+
+            <p>
+                A responsive personal portfolio website
+                showcasing my profile, education and skills.
+            </p>
+
+            <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+            <br>
+
+            <a href="https://github.com/Vaishuuu04"
+               target="_blank" rel="noopener noreferrer"
+               class="btn secondary">View GitHub ↗</a>
+
+        </div>
+
+        <div class="project-card">
+
+            <h3>Upcoming Project</h3>
+
+            <p>
+                I am exploring new ideas and working towards
+                building more creative web development projects.
+            </p>
+
+            <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+
+    <div class="section-title">
+        <small>05 / GET IN TOUCH</small>
+        <h2>Let's <span>Connect</span></h2>
+    </div>
+
+    <div class="contact-box">
+
+        <h2>Thank You For Visiting! 💜</h2>
+
+        <p>
+            Let's connect, learn and grow together.
+            Visit my GitHub profile to explore my work.
+        </p>
+
+        <a href="https://github.com/Vaishuuu04"
+           target="_blank" rel="noopener noreferrer"
+           class="btn primary">
+            Visit My GitHub ↗
+        </a>
+
+        <br><br>
+
+        <p>GitHub: @Vaishuuu04</p>
+
+    </div>
+
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © <span id="year"></span>
+        VAISHALI KARALE.
+        Made with 💜
+    </p>
+
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("navLinks");
+
+menu.addEventListener("click", function() {
+
+    const isOpen = navLinks.classList.toggle("active");
+
+    menu.textContent = isOpen ? "✕" : "☰";
+    menu.setAttribute("aria-expanded", isOpen);
+    menu.setAttribute(
+        "aria-label",
+        isOpen ? "Close menu" : "Open menu"
+    );
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+        menu.textContent = "☰";
+        menu.setAttribute("aria-expanded", "false");
+        menu.setAttribute("aria-label", "Open menu");
+
+    });
+
+});
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
